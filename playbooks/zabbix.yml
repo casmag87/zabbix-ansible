@@ -1,0 +1,34 @@
+---
+- name: Manage Zabbix
+  hosts: local
+  gather_facts: no
+  vars_files:
+    - ../vars/main.yml
+
+  tasks:
+    - name: Ensure host group exists
+      community.zabbix.zabbix_hostgroup:
+        server_url: "{{ zabbix_url }}"
+        login_user: "{{ zabbix_user }}"
+        login_password: "{{ zabbix_password }}"
+        name: "{{ group_name }}"
+        state: present
+
+    - name: Ensure host exists
+      community.zabbix.zabbix_host:
+        server_url: "{{ zabbix_url }}"
+        login_user: "{{ zabbix_user }}"
+        login_password: "{{ zabbix_password }}"
+        host_name: "{{ host_name }}"
+        interfaces:
+          - type: 1
+            main: true
+            useip: true
+            ip: "{{ host_ip }}"
+            dns: ""
+            port: 10050
+        groups:
+          - "{{ group_name }}"
+        templates:
+          - "{{ template_name }}"
+        state: present

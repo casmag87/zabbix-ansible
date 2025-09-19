@@ -1,0 +1,11 @@
+# Variables for Zabbix management
+
+zabbix_url: "http://192.168.122.100/api_jsonrpc.php"
+zabbix_user: "{{ lookup('env', 'ZABBIX_USER') }}"
+zabbix_password: "{{ lookup('env', 'ZABBIX_PASSWORD') }}"
+
+host_name: "webserver01"
+host_ip: "192.168.1.101"
+
+group_name: "Web Servers"
+template_name: "Template OS Linux"
