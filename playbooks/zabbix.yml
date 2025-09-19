@@ -32,3 +32,4 @@
         templates:
           - "{{ template_name }}"
         state: present
+
